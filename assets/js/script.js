@@ -51,6 +51,33 @@
         description: "A stylized low-poly action prototype developed for a 3D Animation class project. The video showcases my custom 3D character, modeled, rigged, and animated in Blender, featuring an attack animation brought into Unreal Engine for real-time playback. The focus was on creating fluid motion and expressive poses within a minimalist low-poly aesthetic. This project highlights the full animation pipeline from concept and modeling to exporting and implementation in a game engine.",
         tech: "Photoshop, Blender, Unreal Engine",
         video: "./assets/videos/3dModelAndAnims.mp4",
+    },
+    'gostadeti': {
+        title: "GOSTA DE TI",
+        description: "A bilingual online catalog I built for a clothing store. Customers browse products with photos, sizes and prices, then order directly via WhatsApp. The main challenge was building the product management system from scratch without relying on any CMS or e-commerce platform.\n  I went with a fully custom approach using vanilla HTML, CSS and JavaScript, turning it into a Progressive Web App so it loads fast and works offline on mobile. The site supports Portuguese and English with clean URL routing for each language. I also implemented structured data (JSON-LD) for SEO and integrated WhatsApp as the main sales channel with pre-filled messages.",
+        tech: "HTML, CSS, JavaScript, PWA, Responsive Design",
+        image: "./assets/images/gostadeti_screenshot.png",
+        links: {
+            website: "https://gostadeti.pt"
+        }
+    },
+    'imperiodaschaves': {
+        title: "IMPÉRIO DAS CHAVES",
+        description: "A business website for a locksmith company in Vila Nova de Gaia with over 25 years in the business. The goal was clear: a clean, professional site that ranks well on Google and converts visitors into calls.\n  I built everything from scratch with vanilla HTML, CSS and JavaScript, focusing heavily on SEO with targeted keywords, meta descriptions and semantic HTML. The site includes Google Ads conversion tracking, a cookie consent banner for GDPR compliance and a fully responsive layout. The services section was designed to cover every offering in detail so customers can find exactly what they need before picking up the phone.",
+        tech: "HTML, CSS, JavaScript, Google Analytics, Responsive Design",
+        image: "./assets/images/imperio_screenshot.png",
+        links: {
+            website: "https://imperiodaschaves.pt"
+        }
+    },
+    'interplates': {
+        title: "INTERPLATES",
+        description: "A corporate website for a signage, auto components and license plate company. The brief was an industrial yet modern look that reflects the precision of the business.\n  I designed it with a bold visual identity using Oswald for headings and Work Sans for body text, giving it that technical, no-nonsense feel. Built with vanilla HTML, CSS and JavaScript, the site features interactive service cards that expand into detailed category pages, a partner section highlighting their official reseller status, and a clean contact area. The whole layout is responsive and optimized for fast loading with minimal dependencies.",
+        tech: "HTML, CSS, JavaScript, Google Fonts, Responsive Design",
+        image: "./assets/images/interplates_screenshot.png",
+        links: {
+            website: "https://interplates.pt"
+        }
     }
 };
 
@@ -179,9 +206,19 @@ document.addEventListener('DOMContentLoaded', () => {
             if (iframeElement) {
                 iframeElement.style.display = 'none';
             }
-        } else {
+        } else if (project.image) {
             projectImageElement.src = project.image;
             projectImageElement.style.display = 'block';
+            const videoElement = document.getElementById('project-video');
+            if (videoElement) {
+                videoElement.style.display = 'none';
+            }
+            const iframeElement = document.getElementById('project-youtube');
+            if (iframeElement) {
+                iframeElement.style.display = 'none';
+            }
+        } else {
+            projectImageElement.style.display = 'none';
             const videoElement = document.getElementById('project-video');
             if (videoElement) {
                 videoElement.style.display = 'none';
@@ -326,7 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showProjectDetails(hash);
             if (projectDetails) projectDetails.style.display = 'block';
             if (categoriesView) categoriesView.style.display = 'none';
-        } else if (hash === 'games' || hash === 'other') {
+        } else if (hash === 'games' || hash === 'websites' || hash === 'other') {
             // É uma categoria (games ou other)
             const projectsSection = document.getElementById('projects');
             if (projectsSection) {
@@ -443,9 +480,11 @@ window.showProjectDetails = function(projectId) {
         videoElement.src = project.video;
         videoElement.style.display = 'block';
         projectImageElement.style.display = 'none';
-    } else {
+    } else if (project.image) {
         projectImageElement.src = project.image;
         projectImageElement.style.display = 'block';
+    } else {
+        projectImageElement.style.display = 'none';
     }
 
     const linksContainer = document.getElementById('project-links');
